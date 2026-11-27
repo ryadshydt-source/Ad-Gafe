@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AD Cafe | مقهى القهوة المختصة والحلويات الفاخرة</title>
+    
+    <!-- خطوط عربية فاخرة: Cairo و Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        tajawal: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        espressoBg: '#171311',
+                        espressoCard: '#211B18',
+                        espressoSurface: '#2A221E',
+                        espressoBorder: '#382D27',
+                        caramel: '#C69363',
+                        caramelLight: '#DFB183',
+                        caramelDark: '#A87648',
+                        creamText: '#F5EFEA',
+                        mutedLatte: '#B5A89E',
+                    },
+                    boxShadow: {
+                        'caramel-glow': '0 10px 30px -5px rgba(198, 147, 99, 0.35)',
+                        'card-dark': '0 15px 35px -10px rgba(0, 0, 0, 0.65)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #171311;
+            color: #F5EFEA;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Cairo', sans-serif;
+        }
+
+        /* تدرج الخلفية الدافئ المستوحى من التصميم */
+        .hero-radial-bg {
+            background: radial-gradient(circle at 20% 35%, rgba(198, 147, 99, 0.14) 0%, rgba(23, 19, 17, 0) 55%),
+                        radial-gradient(circle at 85% 70%, rgba(168, 118, 72, 0.1) 0%, rgba(23, 19, 17, 0) 50%);
+        }
+
+        .cafe-card {
+            background: linear-gradient(165deg, #241D1A 0%, #1C1714 100%);
+            border: 1px solid #332923;
+            transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .cafe-card:hover {
+            border-color: rgba(198, 147, 99, 0.55);
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.75), 0 0 20px rgba(198, 147, 99, 0.12);
+        }
+
+        /* شريط التمرير المخصص */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #171311;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #382D27;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #C69363;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-caramel selection:text-espressoBg">
+
+    <!-- ==================== شريط التنقل العلوي (Navigation Bar) ==================== -->
+    <header class="sticky top-0 z-40 w-full bg-[#171311]/92 backdrop-blur-md border-b border-espressoBorder/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- الشعار (AD Cafe) -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-caramel to-caramelDark flex items-center justify-center text-espressoBg text-xl shadow-caramel-glow group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-mug-hot"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span dir="ltr" class="font-heading text-2xl font-black tracking-wide text-caramel leading-none">
+                            AD Cafe
+                        </span>
+                        <span class="text-[11px] text-mutedLatte font-medium mt-0.5">قهوة مختصة وحلويات</span>
+                    </div>
+                </a>
+
+                <!-- روابط الأقسام للشاشات الكبيرة -->
+                <nav class="hidden lg:flex items-center gap-7 text-[15px] font-bold">
+                    <a href="#home" class="text-caramel transition-colors">الرئيسية</a>
+                    <a href="#drinks" class="text-creamText hover:text-caramel transition-colors">قائمة المشروبات</a>
+                    <a href="#desserts" class="text-creamText hover:text-caramel transition-colors">الحلويات والكيك</a>
+                    <a href="#offers" class="text-creamText hover:text-caramel transition-colors flex items-center gap-1.5">
+                        <span>العروض اليومية</span>
+                        <span class="w-2 h-2 rounded-full bg-caramel animate-ping"></span>
+                    </a>
+                    <a href="#about" class="text-creamText hover:text-caramel transition-colors">من نحن</a>
+                    <a href="#contact" class="text-creamText hover:text-caramel transition-colors">تواصل معنا</a>
+                </nav>
+
+                <!-- أزرار الإجراءات اليمنى (بحث، سلة المشتريات، اطلب الآن) -->
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                    <!-- زر البحث السريع -->
+                    <a href="#drinks" onclick="focusDrinkSearch()" title="بحث عن مشروب" class="w-10 h-10 rounded-xl bg-espressoCard hover:bg-espressoSurface border border-espressoBorder text-creamText hover:text-caramel flex items-center justify-center transition-colors">
+                        <i class="fa-solid fa-magnifying-glass text-sm"></i>
+                    </a>
+
+                    <!-- زر سلة المشتريات مع عداد العناصر -->
+                    <button id="openCartBtn" aria-label="سلة المشتريات" class="relative w-10 h-10 rounded-xl bg-espressoCard hover:bg-espressoSurface border border-espressoBorder text-creamText hover:text-caramel flex items-center justify-center transition-colors">
+                        <i class="fa-solid fa-bag-shopping text-base"></i>
+                        <span id="cartBadge" class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-caramel text-espressoBg text-[11px] font-heading font-black flex items-center justify-center shadow">
+                            0
+                        </span>
+                    </button>
+
+                    <!-- زر اطلب الآن / تسجيل -->
+                    <a href="#drinks" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-caramel hover:bg-caramelLight text-espressoBg font-heading font-extrabold text-sm shadow-caramel-glow hover:-translate-y-0.5 transition-all">
+                        <span>اطلب الآن</span>
+                        <i class="fa-solid fa-arrow-up-left text-xs"></i>
+                    </a>
+
+                    <!-- زر قائمة الجوال -->
+                    <button id="mobileMenuBtn" aria-label="القائمة" class="lg:hidden w-10 h-10 rounded-xl bg-espressoCard border border-espressoBorder text-caramel flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- القائمة المنسدلة للجوال -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-espressoCard border-b border-espressoBorder px-6 pt-3 pb-6 space-y-3 shadow-2xl">
+            <a href="#home" class="mobile-nav-link block py-2 text-caramel font-bold">الرئيسية</a>
+            <a href="#drinks" class="mobile-nav-link block py-2 text-creamText hover:text-caramel font-bold">قائمة المشروبات</a>
+            <a href="#desserts" class="mobile-nav-link block py-2 text-creamText hover:text-caramel font-bold">الحلويات والكيك</a>
+            <a href="#offers" class="mobile-nav-link block py-2 text-creamText hover:text-caramel font-bold">العروض اليومية</a>
+            <a href="#about" class="mobile-nav-link block py-2 text-creamText hover:text-caramel font-bold">من نحن</a>
+            <a href="#contact" class="mobile-nav-link block py-2 text-creamText hover:text-caramel font-bold">تواصل معنا</a>
+            <div class="pt-2">
+                <a href="#drinks" class="mobile-nav-link block w-full text-center py-3 rounded-xl bg-caramel text-espressoBg font-heading font-extrabold">
+                    اطلب قهوتك الآن
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== القسم الرئيسي (Hero Section) ==================== -->
+    <section id="home" class="relative hero-radial-bg pt-10 pb-20 lg:py-24 overflow-hidden">
+        <!-- زخارف حبوب القهوة الخفيفة في الخلفية -->
+        <div class="absolute top-16 left-1/3 text-caramel/10 text-4xl rotate-12 pointer-events-none select-none">
+            <i class="fa-solid fa-seedling"></i>
+        </div>
+        <div class="absolute bottom-20 right-1/2 text-caramel/10 text-5xl -rotate-45 pointer-events-none select-none">
+            <i class="fa-solid fa-mug-saucer"></i>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- العمود الأيمن: العنوان والأزرار -->
+                <div class="lg:col-span-6 space-y-6 text-right">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-espressoCard border border-espressoBorder text-caramel text-xs sm:text-sm font-bold">
+                        <i class="fa-solid fa-sparkles"></i>
+                        <span>تحميص طازج يومياً • حبوب أرابيكا 100%</span>
+                    </div>
+
+                    <h1 class="font-heading text-4xl sm:text-5xl lg:text-[56px] font-black text-creamText leading-[1.2]">
+                        استمتع بألذ
+                        <span class="text-caramel block mt-1">قهوة مختصة</span>
+                        في أجواء استثنائية
+                    </h1>
+
+                    <p class="text-mutedLatte text-base sm:text-lg leading-relaxed max-w-xl">
+                        ابدأ يومك بفنجان قهوة غني بالنكهات المحمصة بعناية لرفع تركيزك ومزاجك، مع تشكيلة فاخرة من الحلويات الطازجة التي تُحضّر يومياً في مطبخ <span dir="ltr" class="text-caramel font-bold">AD Cafe</span>.
+                    </p>
+
+                    <!-- أزرار التفاعل (مطابقة لتصميم الصورة المرفقة) -->
+                    <div class="pt-2 flex flex-wrap items-center gap-4">
+                        <a href="#drinks" class="px-7 py-3.5 rounded-xl bg-caramel hover:bg-caramelLight text-espressoBg font-heading font-extrabold text-sm sm:text-base shadow-caramel-glow hover:-translate-y-0.5 transition-all flex items-center gap-2">
+                            <span>استكشف القائمة</span>
+                            <i class="fa-solid fa-arrow-up-left text-xs"></i>
+                        </a>
+                        <a href="#offers" class="px-7 py-3.5 rounded-xl bg-transparent hover:bg-espressoCard text-creamText border border-espressoBorder hover:border-caramel font-heading font-bold text-sm sm:text-base transition-all flex items-center gap-2">
+                            <span>عروض اليوم</span>
+                            <i class="fa-solid fa-mug-hot text-caramel"></i>
+                        </a>
+                    </div>
+
+                    <!-- إحصائيات سريعة -->
+                    <div class="pt-4 flex items-center gap-8 border-t border-espressoBorder/60 max-w-md">
+                        <div>
+                            <div class="font-heading text-2xl font-black text-caramel">+25</div>
+                            <div class="text-xs text-mutedLatte">مشروب ساخن وبارد</div>
+                        </div>
+                        <div class="h-8 w-px bg-espressoBorder"></div>
+                        <div>
+                            <div class="font-heading text-2xl font-black text-creamText">+15</div>
+                            <div class="text-xs text-mutedLatte">صنف حلويات طازجة</div>
+                        </div>
+                        <div class="h-8 w-px bg-espressoBorder"></div>
+                        <div>
+                            <div class="font-heading text-2xl font-black text-caramel">4.9 ★</div>
+                            <div class="text-xs text-mutedLatte">تقييم الزوار</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- العمود الأيسر: بطاقة القهوة البارزة مع شارات التقييم 4.9/5 -->
+                <div class="lg:col-span-6 relative flex justify-center">
+                    <div class="relative w-full max-w-lg">
+                        <!-- هالة ضوئية خلف الصورة -->
+                        <div class="absolute -inset-4 bg-gradient-to-tr from-caramel/25 via-caramelDark/10 to-transparent rounded-full blur-2xl"></div>
+
+                        <!-- إطار الصورة الرئيسي -->
+                        <div class="relative rounded-3xl overflow-hidden border border-espressoBorder bg-espressoCard p-3 shadow-card-dark">
+                            <div class="aspect-[4/3.6] rounded-2xl overflow-hidden bg-[#120E0C]">
+                                <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=85" 
+                                     onerror="this.src='https://placehold.co/700x630/211B18/C69363?text=AD+Cafe+Coffee'"
+                                     alt="كوب قهوة مختصة فاخر" 
+                                     class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                            </div>
+                        </div>
+
+                        <!-- شارة التقييم العائمة العلوية (مطابقة للصورة المرفقة) -->
+                        <div class="absolute -top-4 -left-2 sm:-left-6 bg-[#241D1A]/95 backdrop-blur-md border border-caramel/40 rounded-2xl p-3.5 shadow-2xl max-w-[205px]">
+                            <div class="flex items-center gap-1 text-caramel text-xs mb-1">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-[11px] text-creamText font-bold leading-snug">
+                                تقييم عام 4.9 من 5 نجوم كأفضل مقهى محلي
+                            </p>
+                        </div>
+
+                        <!-- شارة التقييم العائمة السفلية -->
+                        <div class="absolute -bottom-5 -right-2 sm:-right-6 bg-[#241D1A]/95 backdrop-blur-md border border-caramel/40 rounded-2xl p-3.5 shadow-2xl max-w-[215px]">
+                            <div class="flex items-center justify-between mb-1">
+                                <div class="flex items-center gap-1 text-caramel text-xs">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-caramel/20 text-caramel">طازج الآن</span>
+                            </div>
+                            <p class="text-[11px] text-mutedLatte leading-snug">
+                                استخلاص إسبريسو مثالي مع رغوة حليب مخملية
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== قسم قائمة المشروبات التفاعلية (Drinks Menu) ==================== -->
+    <section id="drinks" class="py-16 lg:py-24 border-t border-espressoBorder/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- رأس القسم -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-caramel font-bold text-sm tracking-wider uppercase">اختر مزاجك المفضل</span>
+                    <h2 class="font-heading text-3xl sm:text-4xl lg:text-[42px] font-black text-creamText mt-1">
+                        قائمة المشروبات <span class="text-caramel">الساخنة والباردة</span>
+                    </h2>
+                </div>
+
+                <!-- شريط البحث بالاسم وتبويبات التصنيف (ساخنة / باردة) -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto">
+                    <!-- حقل البحث بالاسم -->
+                    <div class="relative flex-1 sm:w-72">
+                        <input type="text" id="drinkSearchInput" placeholder="ابحث عن مشروب بالاسم... (موكا، لاتيه)" 
+                               class="w-full pr-10 pl-4 py-3 rounded-xl bg-espressoCard border border-espressoBorder text-sm text-creamText placeholder-mutedLatte focus:outline-none focus:border-caramel transition-all">
+                        <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-1/2 -translate-y-1/2 text-caramel text-sm"></i>
+                    </div>
+
+                    <!-- أزرار تصنيف المشروبات -->
+                    <div class="flex items-center bg-espressoCard p-1 rounded-xl border border-espressoBorder">
+                        <button data-drink-cat="all" class="drink-cat-btn flex-1 sm:flex-initial px-4 py-2 rounded-lg text-xs sm:text-sm font-heading font-bold bg-caramel text-espressoBg transition-all">
+                            الكل
+                        </button>
+                        <button data-drink-cat="hot" class="drink-cat-btn flex-1 sm:flex-initial px-4 py-2 rounded-lg text-xs sm:text-sm font-heading font-bold text-mutedLatte hover:text-creamText transition-all flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-fire text-orange-400"></i>
+                            <span>ساخنة</span>
+                        </button>
+                        <button data-drink-cat="cold" class="drink-cat-btn flex-1 sm:flex-initial px-4 py-2 rounded-lg text-xs sm:text-sm font-heading font-bold text-mutedLatte hover:text-creamText transition-all flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-snowflake text-sky-400"></i>
+                            <span>باردة</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- شبكة بطاقات المشروبات (4 أعمدة مطابقة لتصميم الصورة المرفقة) -->
+            <div id="drinksGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- يتم توليد المشروبات ديناميكياً عبر JavaScript -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== قسم العروض اليومية والخصومات (Daily Offers & Discounts) ==================== -->
+    <section id="offers" class="py-16 lg:py-24 bg-[#1B1614] border-y border-espressoBorder/60 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- رأس القسم مع العداد التنازلي وكود الخصم -->
+            <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 mb-12">
+                <div>
+                    <span class="text-caramel font-bold text-sm uppercase tracking-wider">وفر أكثر مع باقاتنا</span>
+                    <h2 class="font-heading text-3xl sm:text-4xl lg:text-[42px] font-black text-creamText mt-1">
+                        العروض اليومية <span class="text-caramel">والخصومات</span>
+                    </h2>
+                </div>
+
+                <!-- شريط العداد التنازلي وكود الخصم -->
+                <div class="flex flex-wrap items-center gap-4">
+                    <!-- العداد التنازلي -->
+                    <div class="flex items-center gap-2 bg-espressoCard border border-espressoBorder px-4 py-2.5 rounded-2xl">
+                        <span class="text-xs text-mutedLatte font-bold ml-1">ينتهي العرض خلال:</span>
+                        <div class="flex items-center gap-1.5 font-heading font-black text-sm text-caramel" dir="ltr">
+                            <span id="timerHours" class="bg-espressoBg px-2 py-1 rounded-lg border border-espressoBorder">05</span>
+                            <span>:</span>
+                            <span id="timerMinutes" class="bg-espressoBg px-2 py-1 rounded-lg border border-espressoBorder">42</span>
+                            <span>:</span>
+                            <span id="timerSeconds" class="bg-espressoBg px-2 py-1 rounded-lg border border-espressoBorder">18</span>
+                        </div>
+                    </div>
+
+                    <!-- بطاقة نسخ كود الخصم -->
+                    <div class="flex items-center gap-3 bg-gradient-to-l from-caramel/20 to-espressoCard border border-caramel/40 px-4 py-2.5 rounded-2xl">
+                        <div>
+                            <span class="block text-[10px] text-mutedLatte">كود خصم إضافي 20%</span>
+                            <span dir="ltr" class="font-heading font-black text-sm text-caramel tracking-wider">ADCAFE20</span>
+                        </div>
+                        <button id="copyPromoBtn" class="px-3 py-1.5 rounded-xl bg-caramel hover:bg-caramelLight text-espressoBg font-heading font-extrabold text-xs transition-all flex items-center gap-1.5">
+                            <i class="fa-regular fa-copy"></i>
+                            <span>نسخ الكود</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- شبكة العروض اليومية (3 بطاقات مميزة) -->
+            <div id="offersGrid" class="grid grid-cols-1 md:grid-cols-3 gap-7">
+                <!-- يتم توليد العروض ديناميكياً -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== قسم الحلويات والكيك (Desserts & Cakes) ==================== -->
+    <section id="desserts" class="py-16 lg:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-caramel font-bold text-sm uppercase tracking-wider">رفيق قهوتك المثالي</span>
+                <h2 class="font-heading text-3xl sm:text-4xl lg:text-[42px] font-black text-creamText mt-1">
+                    قسم الحلويات <span class="text-caramel">والكيك الطازج</span>
+                </h2>
+                <p class="text-mutedLatte text-sm sm:text-base mt-3">
+                    تشكيلة يومية من أشهى أنواع الكيك، التشيز كيك، والكرواسون الفرنسي المحضر بأجود المكونات الطبيعية.
+                </p>
+            </div>
+
+            <!-- شبكة الحلويات (3 أعمدة × 2 صف) -->
+            <div id="dessertsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- يتم توليد الحلويات ديناميكياً -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== قسم عن المقهى والتواصل (About & Contact) ==================== -->
+    <section id="about" class="py-16 lg:py-24 bg-[#1B1614] border-t border-espressoBorder/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                
+                <!-- صورة المقهى -->
+                <div class="lg:col-span-5">
+                    <div class="rounded-3xl overflow-hidden border border-espressoBorder bg-espressoCard p-3 shadow-card-dark">
+                        <div class="aspect-[4/3.5] rounded-2xl overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=85" 
+                                 onerror="this.src='https://placehold.co/600x520/211B18/C69363?text=AD+Cafe+Interior'"
+                                 alt="أجواء مقهى AD Cafe" 
+                                 class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- قصة المقهى ومعلومات التواصل -->
+                <div id="contact" class="lg:col-span-7 space-y-6">
+                    <div>
+                        <span class="text-caramel font-bold text-sm uppercase tracking-wider">قصتنا وشغفنا بالقهوة</span>
+                        <h2 class="font-heading text-3xl sm:text-4xl font-black text-creamText mt-1">
+                            أكثر من مجرد فنجان قهوة في <span dir="ltr" class="text-caramel">AD Cafe</span>
+                        </h2>
+                    </div>
+
+                    <p class="text-mutedLatte text-base leading-relaxed">
+                        في <span dir="ltr" class="text-creamText font-bold">AD Cafe</span> نؤمن بأن كل كوب قهوة يروي قصة. ننتقي محاصيل البن المختصة من أفضل المزارع العالمية ونقوم بتحميصها بدقة لنقدم لك توازناً فريداً بين الحموضة اللطيفة والحلاوة الطبيعية، في مساحة هادئة تناسب العمل أو اللقاءات الدافئة.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+                        <div class="cafe-card rounded-2xl p-4">
+                            <div class="w-10 h-10 rounded-xl bg-caramel/15 text-caramel flex items-center justify-center text-lg mb-2.5">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <h4 class="font-heading font-bold text-creamText text-sm">موقعنا</h4>
+                            <p class="text-xs text-mutedLatte mt-1">شارع التحلية، حي العليا، الرياض</p>
+                        </div>
+
+                        <div class="cafe-card rounded-2xl p-4">
+                            <div class="w-10 h-10 rounded-xl bg-caramel/15 text-caramel flex items-center justify-center text-lg mb-2.5">
+                                <i class="fa-regular fa-clock"></i>
+                            </div>
+                            <h4 class="font-heading font-bold text-creamText text-sm">ساعات العمل</h4>
+                            <p class="text-xs text-mutedLatte mt-1">يومياً: 7:00 صباحاً - 12:00 ليلاً</p>
+                        </div>
+
+                        <div class="cafe-card rounded-2xl p-4">
+                            <div class="w-10 h-10 rounded-xl bg-caramel/15 text-caramel flex items-center justify-center text-lg mb-2.5">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <h4 class="font-heading font-bold text-creamText text-sm">للطلب والاستفسار</h4>
+                            <p dir="ltr" class="text-xs text-mutedLatte mt-1 text-right">+966 55 889 4422</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== التذييل (Footer) ==================== -->
+    <footer class="py-8 bg-[#120F0D] border-t border-espressoBorder/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-caramel flex items-center justify-center text-espressoBg text-sm">
+                    <i class="fa-solid fa-mug-hot"></i>
+                </div>
+                <span dir="ltr" class="font-heading text-lg font-black text-caramel">AD Cafe</span>
+            </div>
+
+            <p class="text-xs text-mutedLatte text-center">
+                &copy; 2026 مقهى <span dir="ltr" class="text-creamText font-bold">AD Cafe</span> للقهوة المختصة والحلويات. جميع الحقوق محفوظة.
+            </p>
+
+            <div class="flex items-center gap-3">
+                <a href="#" aria-label="Instagram" class="w-9 h-9 rounded-lg bg-espressoCard hover:bg-caramel text-creamText hover:text-espressoBg flex items-center justify-center transition-colors">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="#" aria-label="X Twitter" class="w-9 h-9 rounded-lg bg-espressoCard hover:bg-caramel text-creamText hover:text-espressoBg flex items-center justify-center transition-colors">
+                    <i class="fa-brands fa-x-twitter"></i>
+                </a>
+                <a href="#" aria-label="Snapchat" class="w-9 h-9 rounded-lg bg-espressoCard hover:bg-caramel text-creamText hover:text-espressoBg flex items-center justify-center transition-colors">
+                    <i class="fa-brands fa-snapchat"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== سلة المشتريات الجانبية (Slide-Over Shopping Cart Drawer) ==================== -->
+    <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+        <div id="cartBackdrop" class="absolute inset-0 bg-black/70 backdrop-blur-xs"></div>
+        <div class="absolute top-0 left-0 bottom-0 w-full max-w-md bg-espressoCard border-r border-espressoBorder shadow-2xl flex flex-col">
+            
+            <!-- رأس السلة -->
+            <div class="p-5 border-b border-espressoBorder flex items-center justify-between bg-[#1B1614]">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-bag-shopping text-caramel text-xl"></i>
+                    <h3 class="font-heading text-lg font-black text-creamText">سلة المشتريات</h3>
+                </div>
+                <button id="closeCartBtn" class="w-9 h-9 rounded-xl bg-espressoSurface hover:bg-caramel text-creamText hover:text-espressoBg flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- قائمة العناصر داخل السلة -->
+            <div id="cartItemsList" class="flex-1 overflow-y-auto p-5 space-y-3.5">
+                <!-- يتم ملؤها ديناميكياً -->
+            </div>
+
+            <!-- ملخص الفاتورة وكود الخصم وإتمام الطلب -->
+            <div id="cartSummaryFooter" class="p-5 border-t border-espressoBorder bg-[#1B1614] space-y-4">
+                <!-- حقل إدخال كود الخصم -->
+                <div class="flex gap-2">
+                    <input type="text" id="promoInput" placeholder="أدخل كود الخصم (مثال: ADCAFE20)" 
+                           class="flex-1 px-3.5 py-2.5 rounded-xl bg-espressoBg border border-espressoBorder text-xs text-creamText placeholder-mutedLatte focus:outline-none focus:border-caramel uppercase">
+                    <button id="applyPromoBtn" type="button" class="px-4 py-2.5 rounded-xl bg-espressoSurface hover:bg-caramel text-caramel hover:text-espressoBg border border-caramel/40 font-heading font-bold text-xs transition-all">
+                        تطبيق
+                    </button>
+                </div>
+
+                <div class="space-y-1.5 text-sm">
+                    <div class="flex justify-between text-mutedLatte">
+                        <span>المجموع الفرعي</span>
+                        <span id="cartSubtotal" class="font-bold text-creamText">0 ر.س</span>
+                    </div>
+                    <div id="discountRow" class="hidden flex justify-between text-emerald-400">
+                        <span>الخصم (20%)</span>
+                        <span id="cartDiscount" class="font-bold">-0 ر.س</span>
+                    </div>
+                    <div class="flex justify-between text-base font-heading font-black text-creamText pt-2 border-t border-espressoBorder">
+                        <span>الإجمالي النهائي</span>
+                        <span id="cartTotal" class="text-caramel text-lg">0 ر.س</span>
+                    </div>
+                </div>
+
+                <button id="checkoutBtn" class="w-full py-3.5 rounded-xl bg-caramel hover:bg-caramelLight text-espressoBg font-heading font-black text-base shadow-caramel-glow transition-all flex items-center justify-center gap-2">
+                    <span>إتمام الطلب الآن</span>
+                    <i class="fa-solid fa-check-circle"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== نافذة تخصيص المشروب / تفاصيل المنتج (Details Modal) ==================== -->
+    <div id="itemModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div id="itemModalBackdrop" class="absolute inset-0 bg-black/75 backdrop-blur-xs"></div>
+        <div class="relative w-full max-w-lg cafe-card rounded-3xl p-6 sm:p-7 z-10 shadow-2xl border border-caramel/30">
+            <button id="closeItemModalBtn" class="absolute top-4 left-4 w-9 h-9 rounded-full bg-espressoSurface hover:bg-caramel text-creamText hover:text-espressoBg flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="itemModalContent">
+                <!-- يتم ملؤها ديناميكياً -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== نافذة تأكيد الطلب (Checkout Confirmation Modal) ==================== -->
+    <div id="orderSuccessModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div onclick="closeOrderSuccessModal()" class="absolute inset-0 bg-black/80 backdrop-blur-xs"></div>
+        <div class="relative w-full max-w-md cafe-card rounded-3xl p-7 z-10 text-center space-y-5 border border-caramel/40">
+            <div class="w-20 h-20 rounded-full bg-caramel/20 text-caramel flex items-center justify-center text-4xl mx-auto">
+                <i class="fa-solid fa-mug-hot"></i>
+            </div>
+            <div>
+                <span id="orderReceiptRef" dir="ltr" class="inline-block px-3 py-1 rounded-full bg-espressoSurface text-caramel text-xs font-bold mb-2">#AD-8421</span>
+                <h3 class="font-heading text-2xl font-black text-creamText">تم استلام طلبك بنجاح!</h3>
+                <p class="text-mutedLatte text-sm mt-1.5 leading-relaxed">
+                    بدأ الباريستا الآن في تحضير مشروباتك وحلوياتك الطازجة بكل حب.
+                </p>
+            </div>
+            <div id="orderReceiptSummary" class="bg-espressoBg border border-espressoBorder rounded-2xl p-4 text-right text-xs space-y-1.5 text-mutedLatte">
+                <!-- ملخص الطلب -->
+            </div>
+            <button onclick="closeOrderSuccessModal()" class="w-full py-3 rounded-xl bg-caramel hover:bg-caramelLight text-espressoBg font-heading font-extrabold text-sm shadow-caramel-glow transition-all">
+                رائع، شكراً لكم!
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== إشعار منبثق (Toast Notification) ==================== -->
+    <div id="toastBox" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-espressoCard border border-caramel/60 text-creamText px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-caramel/20 text-caramel flex items-center justify-center">
+                <i id="toastIcon" class="fa-solid fa-check"></i>
+            </div>
+            <span id="toastText" class="text-sm font-bold">تمت الإضافة إلى السلة!</span>
+        </div>
+    </div>
+
+    <!-- ==================== السكربت التفاعلي الكامل ==================== -->
+    <script>
+        // بيانات قائمة المشروبات (ساخنة وباردة)
+        const drinksData = [
+            {
+                id: 'd1',
+                name: 'أمريكانو (Americano)',
+                category: 'hot',
+                price: 16,
+                rating: '4.9',
+                desc: 'جرعة مزدوجة من الإسبريسو الغني ممزوجة بالماء الساخن النقي لقوام متوازن ونكهة عميقة.',
+                image: 'https://images.unsplash.com/photo-1551030173-122aabc4489c?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 'd2',
+                name: 'قهوة سوداء (Black Coffee)',
+                category: 'hot',
+                price: 14,
+                rating: '4.9',
+                desc: 'قهوة مقطرة طازجة من حبوب أرابيكا الفاخرة بإيحاءات الشوكولاتة الداكنة والمكسرات المحمصة.',
+                image: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 'd3',
+                name: 'موكا (Mocha)',
+                category: 'hot',
+                price: 22,
+                rating: '4.9',
+                desc: 'مزيج مخملي من الإسبريسو والحليب المبخر مع صلصة الشوكولاتة البلجيكية الفاخرة والكريمة.',
+                image: 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 'd4',
+                name: 'بريف (Breve)',
+                category: 'hot',
+                price: 20,
+                rating: '4.9',
+                desc: 'إسبريسو غني يُحضّر مع مزيج كريمي دافئ من الحليب والكريمة الطازجة لقوام فائق النعومة.',
+                image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 'd5',
+                name: 'سبانش لاتيه مثلج',
+                category: 'cold',
+                price: 24,
+                rating: '5.0',
+                desc: 'إسبريسو بارد مع الحليب الطازج والحليب المكثف المحلى فوق مكعبات الثلج لانتعاش لا يُقاوم.',
+                image: 'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 'd6',
+                name: 'كولد برو (Cold Brew)',
+                category: 'cold',
+                price: 21,
+                rating: '4.9',
+                desc: 'قهوة مختصة منقوعة على البارد لمدة 18 ساعة لاستخلاص أنقى النكهات وأقل حموضة.',
+                image: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 'd7',
+                name: 'كراميل ماكياتو',
+                category: 'hot',
+                price: 23,
+                rating: '4.8',
+                desc: 'طبقات من الحليب المبخر والفانيليا تعلوها جرعة إسبريسو وخطوط الكراميل المملح الذهبي.',
+                image: 'https://images.unsplash.com/photo-1485808191679-5f86510681a2?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 'd8',
+                name: 'ماتشا لاتيه بارد',
+                category: 'cold',
+                price: 25,
+                rating: '4.9',
+                desc: 'مسحوق الماتشا الياباني الفاخر مخفوق بعناية مع الحليب البارد ولمسة خفيفة من الفانيليا.',
+                image: 'https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&w=600&q=80'
+            }
+        ];
+
+        // بيانات قسم الحلويات والكيك
+        const dessertsData = [
+            {
+                id: 's1',
+                name: 'تشيز كيك سان سيباستيان',
+                price: 28,
+                rating: '5.0',
+                desc: 'تشيز كيك إسباني مخبوز بقوام كريمي ناعم من الداخل وطبقة مكرملة ذهبية، يُقدم مع صوص الشوكولاتة.',
+                image: 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 's2',
+                name: 'تيراميسو إيطالي كلاسيك',
+                price: 26,
+                rating: '4.9',
+                desc: 'طبقات بسكويت السافوياردي المشبع بالإسبريسو الفاخر مع كريمة الماسكاربوني الغنية ورشة كاكاو.',
+                image: 'https://images.unsplash.com/photo-1571877227200-a3d2ea110443?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 's3',
+                name: 'كيكة العسل الروسية (ميدوفيك)',
+                price: 25,
+                rating: '4.9',
+                desc: 'ثماني طبقات هشة من بسكويت العسل الطبيعي تتخللها كريمة الحليب المكرمل الناعمة.',
+                image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 's4',
+                name: 'كرواسون اللوز المحمص',
+                price: 18,
+                rating: '4.8',
+                desc: 'كرواسون فرنسي مورّق بالزبدة الطبيعية محشو بكريمة اللوز الفاخرة ومغطى برقائق اللوز المحمصة.',
+                image: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 's5',
+                name: 'براوني الشوكولاتة الداكنة',
+                price: 22,
+                rating: '4.9',
+                desc: 'قطع براوني دافئة وغنية بالشوكولاتة الداكنة 70% مع قطع الجوز المقرمشة.',
+                image: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 's6',
+                name: 'تارت التوت والفانيليا',
+                price: 24,
+                rating: '4.8',
+                desc: 'عجينة التارت المقرمشة محشوة بكريمة الباتيسيير بالفانيليا ومزينة بالتوت الطازج.',
+                image: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=600&q=80'
+            }
+        ];
+
+        // بيانات العروض اليومية والخصومات
+        const dailyOffersData = [
+            {
+                id: 'o1',
+                badge: 'خصم 25%',
+                title: 'باقة صباح النشاط',
+                subtitle: 'أي مشروب قهوة ساخن + كرواسون اللوز الطازج',
+                oldPrice: 38,
+                price: 28,
+                timeTag: 'متاح يومياً حتى 12 ظهراً',
+                image: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 'o2',
+                badge: 'خصم 30%',
+                title: 'باقة الأصدقاء والقهوة',
+                subtitle: '2 سبانش لاتيه مثلج + 2 قطعة كيك من اختيارك',
+                oldPrice: 100,
+                price: 70,
+                timeTag: 'الأكثر طلباً اليوم',
+                image: 'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 'o3',
+                badge: 'خصم 20%',
+                title: 'عرض الساعة الذهبية',
+                subtitle: 'تشيز كيك سان سيباستيان + موكا أو كولد برو',
+                oldPrice: 50,
+                price: 40,
+                timeTag: 'من 4 عصراً إلى 8 مساءً',
+                image: 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=600&q=80'
+            }
+        ];
+
+        // حالة التطبيق
+        let selectedDrinkCategory = 'all';
+        let drinkSearchTerm = '';
+        let cart = [];
+        let discountPercent = 0;
+
+        // دالة إظهار الإشعار (Toast)
+        function showToast(text, iconClass = 'fa-check') {
+            const box = document.getElementById('toastBox');
+            document.getElementById('toastText').textContent = text;
+            document.getElementById('toastIcon').className = `fa-solid ${iconClass}`;
+            box.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                box.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+
+        // التركيز على حقل البحث عن مشروب
+        function focusDrinkSearch() {
+            setTimeout(() => {
+                const input = document.getElementById('drinkSearchInput');
+                if (input) input.focus();
+            }, 300);
+        }
+
+        // عرض المشروبات (4 أعمدة مطابقة للتصميم المرجعي)
+        function renderDrinks() {
+            const grid = document.getElementById('drinksGrid');
+            const filtered = drinksData.filter(drink => {
+                const matchCat = selectedDrinkCategory === 'all' || drink.category === selectedDrinkCategory;
+                const matchSearch = drink.name.toLowerCase().includes(drinkSearchTerm.toLowerCase()) ||
+                                    drink.desc.toLowerCase().includes(drinkSearchTerm.toLowerCase());
+                return matchCat && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full cafe-card rounded-3xl p-12 text-center">
+                        <i class="fa-solid fa-mug-saucer text-4xl text-caramel/50 mb-3"></i>
+                        <h3 class="font-heading text-xl font-bold text-creamText">لم يتم العثور على مشروب بهذا الاسم</h3>
+                        <p class="text-sm text-mutedLatte mt-1">جرب البحث بكلمة أخرى أو تصفح جميع المشروبات.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(drink => {
+                const isHot = drink.category === 'hot';
+                const catBadge = isHot
+                    ? `<span class="px-2.5 py-1 rounded-lg bg-orange-500/20 text-orange-300 border border-orange-500/30 text-[11px] font-bold flex items-center gap-1"><i class="fa-solid fa-fire text-[10px]"></i> ساخن</span>`
+                    : `<span class="px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-300 border border-sky-500/30 text-[11px] font-bold flex items-center gap-1"><i class="fa-solid fa-snowflake text-[10px]"></i> بارد</span>`;
+
+                return `
+                    <div class="cafe-card rounded-2xl p-4 flex flex-col justify-between group">
+                        <div>
+                            <!-- صورة المشروب -->
+                            <div class="aspect-[4/3.2] rounded-xl overflow-hidden bg-[#120E0C] mb-4 relative">
+                                <img src="${drink.image}" 
+                                     onerror="this.src='https://placehold.co/400x320/211B18/C69363?text=Coffee'"
+                                     alt="${drink.name}" 
+                                     class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                                <div class="absolute top-2.5 right-2.5">
+                                    ${catBadge}
+                                </div>
+                                <div class="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-[#171311]/90 backdrop-blur-xs border border-espressoBorder font-heading font-black text-caramel text-sm">
+                                    ${drink.price} ر.س
+                                </div>
+                            </div>
+
+                            <!-- اسم المشروب والوصف -->
+                            <h3 class="font-heading text-lg font-extrabold text-creamText group-hover:text-caramel transition-colors">
+                                ${drink.name}
+                            </h3>
+                            <p class="text-xs text-mutedLatte leading-relaxed mt-1.5 line-clamp-2">
+                                ${drink.desc}
+                            </p>
+                        </div>
+
+                        <!-- التقييم وأزرار الإضافة والتفاصيل (مطابق لبطاقات الصورة المرفقة) -->
+                        <div class="pt-4 mt-4 border-t border-espressoBorder/70 flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-1 text-caramel text-xs font-bold">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <span class="text-mutedLatte mr-1">(${drink.rating})</span>
+                            </div>
+
+                            <div class="flex items-center gap-1.5">
+                                <button onclick="openDrinkCustomizeModal('${drink.id}')" title="تخصيص الحجم والحليب" class="px-2.5 py-1.5 rounded-lg bg-espressoSurface hover:bg-espressoBorder text-mutedLatte hover:text-creamText border border-espressoBorder text-xs font-bold transition-colors">
+                                    المزيد
+                                </button>
+                                <button onclick="addToCart('${drink.id}', '${drink.name}', ${drink.price}, '${drink.image}')" class="px-3 py-1.5 rounded-lg bg-caramel hover:bg-caramelLight text-espressoBg font-heading font-extrabold text-xs transition-all flex items-center gap-1">
+                                    <i class="fa-solid fa-plus text-[10px]"></i>
+                                    <span>أضف</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // عرض العروض اليومية
+        function renderOffers() {
+            const grid = document.getElementById('offersGrid');
+            grid.innerHTML = dailyOffersData.map(offer => `
+                <div class="cafe-card rounded-3xl p-5 flex flex-col justify-between relative overflow-hidden group">
+                    <div>
+                        <div class="aspect-[16/10] rounded-2xl overflow-hidden bg-[#120E0C] mb-4 relative">
+                            <img src="${offer.image}" 
+                                 onerror="this.src='https://placehold.co/600x375/211B18/C69363?text=Offer'"
+                                 alt="${offer.title}" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 right-3 px-3.5 py-1 rounded-xl bg-caramel text-espressoBg font-heading font-black text-xs shadow-lg">
+                                ${offer.badge}
+                            </span>
+                            <span class="absolute bottom-3 left-3 px-3 py-1 rounded-lg bg-[#171311]/90 text-creamText text-[11px] font-bold border border-espressoBorder">
+                                <i class="fa-regular fa-clock text-caramel ml-1"></i>${offer.timeTag}
+                            </span>
+                        </div>
+
+                        <h3 class="font-heading text-xl font-black text-creamText group-hover:text-caramel transition-colors">
+                            ${offer.title}
+                        </h3>
+                        <p class="text-sm text-mutedLatte mt-1.5 leading-relaxed">
+                            ${offer.subtitle}
+                        </p>
+                    </div>
+
+                    <div class="pt-5 mt-5 border-t border-espressoBorder flex items-center justify-between gap-3">
+                        <div>
+                            <span class="text-xs text-mutedLatte line-through block">${offer.oldPrice} ر.س</span>
+                            <span class="font-heading text-2xl font-black text-caramel">${offer.price} ر.س</span>
+                        </div>
+                        <button onclick="addToCart('${offer.id}', '${offer.title}', ${offer.price}, '${offer.image}')" class="px-5 py-2.5 rounded-xl bg-caramel hover:bg-caramelLight text-espressoBg font-heading font-extrabold text-xs sm:text-sm shadow-caramel-glow transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                            <span>أضف العرض للسلة</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // عرض الحلويات والكيك
+        function renderDesserts() {
+            const grid = document.getElementById('dessertsGrid');
+            grid.innerHTML = dessertsData.map(item => `
+                <div class="cafe-card rounded-3xl p-5 flex flex-col justify-between group">
+                    <div>
+                        <div class="aspect-[16/11] rounded-2xl overflow-hidden bg-[#120E0C] mb-4 relative">
+                            <img src="${item.image}" 
+                                 onerror="this.src='https://placehold.co/600x410/211B18/C69363?text=Dessert'"
+                                 alt="${item.name}" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-[#171311]/90 text-caramel text-xs font-bold border border-espressoBorder flex items-center gap-1">
+                                <i class="fa-solid fa-star text-[10px]"></i>
+                                <span>${item.rating}</span>
+                            </div>
+                        </div>
+
+                        <h3 class="font-heading text-lg sm:text-xl font-extrabold text-creamText group-hover:text-caramel transition-colors">
+                            ${item.name}
+                        </h3>
+                        <p class="text-xs sm:text-sm text-mutedLatte mt-1.5 leading-relaxed">
+                            ${item.desc}
+                        </p>
+                    </div>
+
+                    <div class="pt-4 mt-4 border-t border-espressoBorder/80 flex items-center justify-between">
+                        <span class="font-heading text-xl font-black text-caramel">${item.price} ر.س</span>
+                        <button onclick="addToCart('${item.id}', '${item.name}', ${item.price}, '${item.image}')" class="px-4 py-2 rounded-xl bg-espressoSurface hover:bg-caramel text-creamText hover:text-espressoBg border border-espressoBorder hover:border-caramel font-heading font-bold text-xs sm:text-sm transition-all flex items-center gap-1.5">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>أضف إلى السلة</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // نافذة تخصيص المشروب (الحجم ونوع الحليب)
+        function openDrinkCustomizeModal(drinkId) {
+            const drink = drinksData.find(d => d.id === drinkId);
+            if (!drink) return;
+
+            const content = document.getElementById('itemModalContent');
+            content.innerHTML = `
+                <div class="space-y-5 text-right">
+                    <div class="flex items-center gap-4">
+                        <img src="${drink.image}" alt="${drink.name}" class="w-20 h-20 rounded-2xl object-cover border border-espressoBorder">
+                        <div>
+                            <span class="text-xs text-caramel font-bold">${drink.category === 'hot' ? 'مشروب ساخن' : 'مشروب بارد'}</span>
+                            <h3 class="font-heading text-xl font-black text-creamText">${drink.name}</h3>
+                            <p class="text-xs text-mutedLatte mt-1">${drink.desc}</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 pt-2 border-t border-espressoBorder">
+                        <div>
+                            <label class="block text-xs font-bold text-creamText mb-2">اختر الحجم:</label>
+                            <div class="grid grid-cols-3 gap-2">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="drinkSize" value="صغير|0" checked class="peer hidden">
+                                    <div class="text-center py-2 px-3 rounded-xl bg-espressoBg border border-espressoBorder peer-checked:border-caramel peer-checked:bg-caramel/15 text-xs font-bold">صغير (عادي)</div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="drinkSize" value="وسط|3" class="peer hidden">
+                                    <div class="text-center py-2 px-3 rounded-xl bg-espressoBg border border-espressoBorder peer-checked:border-caramel peer-checked:bg-caramel/15 text-xs font-bold">وسط (+3 ر.س)</div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="drinkSize" value="كبير|6" class="peer hidden">
+                                    <div class="text-center py-2 px-3 rounded-xl bg-espressoBg border border-espressoBorder peer-checked:border-caramel peer-checked:bg-caramel/15 text-xs font-bold">كبير (+6 ر.س)</div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-creamText mb-2">نوع الحليب:</label>
+                            <select id="milkSelect" class="w-full px-3.5 py-2.5 rounded-xl bg-espressoBg border border-espressoBorder text-xs text-creamText focus:outline-none focus:border-caramel">
+                                <option value="حليب كامل الدسم">حليب كامل الدسم (مجاني)</option>
+                                <option value="حليب قليل الدسم">حليب قليل الدسم (مجاني)</option>
+                                <option value="حليب الشوفان">حليب الشوفان العضوي</option>
+                                <option value="حليب اللوز">حليب اللوز المحمص</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button onclick="confirmCustomDrink('${drink.id}')" class="w-full py-3.5 rounded-xl bg-caramel hover:bg-caramelLight text-espressoBg font-heading font-black text-sm shadow-caramel-glow transition-all">
+                        إضافة المشروب المخصص للسلة
+                    </button>
+                </div>
+            `;
+
+            const modal = document.getElementById('itemModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function confirmCustomDrink(drinkId) {
+            const drink = drinksData.find(d => d.id === drinkId);
+            if (!drink) return;
+
+            const sizeVal = document.querySelector('input[name="drinkSize"]:checked').value.split('|');
+            const sizeName = sizeVal[0];
+            const extraPrice = parseInt(sizeVal[1], 10);
+            const milk = document.getElementById('milkSelect').value;
+
+            const customId = `${drink.id}-${sizeName}-${milk}`;
+            const customName = `${drink.name} (${sizeName} - ${milk})`;
+            addToCart(customId, customName, drink.price + extraPrice, drink.image);
+            closeItemModal();
+        }
+
+        function closeItemModal() {
+            const modal = document.getElementById('itemModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // إدارة سلة المشتريات
+        function addToCart(id, name, price, image) {
+            const existing = cart.find(item => item.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ id, name, price, image, qty: 1 });
+            }
+            updateCartUI();
+            showToast(`تمت إضافة "${name}" إلى السلة`);
+        }
+
+        function changeCartQty(index, delta) {
+            if (cart[index].qty + delta <= 0) {
+                cart.splice(index, 1);
+            } else {
+                cart[index].qty += delta;
+            }
+            updateCartUI();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cartBadge').textContent = totalQty;
+
+            const list = document.getElementById('cartItemsList');
+            const footer = document.getElementById('cartSummaryFooter');
+
+            if (cart.length === 0) {
+                list.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12">
+                        <div class="w-16 h-16 rounded-full bg-espressoSurface text-caramel/50 flex items-center justify-center text-2xl mb-3">
+                            <i class="fa-solid fa-mug-hot"></i>
+                        </div>
+                        <h4 class="font-heading font-bold text-creamText">سلة المشتريات فارغة</h4>
+                        <p class="text-xs text-mutedLatte mt-1">اختر مشروبك المفضل أو قطعة كيك لبدء الطلب</p>
+                    </div>
+                `;
+                footer.classList.add('hidden');
+                return;
+            }
+
+            footer.classList.remove('hidden');
+            list.innerHTML = cart.map((item, idx) => `
+                <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-espressoBg border border-espressoBorder">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <img src="${item.image}" alt="${item.name}" class="w-14 h-14 rounded-xl object-cover flex-shrink-0">
+                        <div class="min-w-0">
+                            <h4 class="font-heading font-bold text-creamText text-xs sm:text-sm truncate">${item.name}</h4>
+                            <span class="text-xs font-extrabold text-caramel">${item.price * item.qty} ر.س</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-1.5 flex-shrink-0">
+                        <button onclick="changeCartQty(${idx}, 1)" class="w-7 h-7 rounded-lg bg-espressoSurface hover:bg-caramel text-creamText hover:text-espressoBg text-xs font-bold transition-colors">+</button>
+                        <span class="w-5 text-center text-xs font-extrabold text-creamText">${item.qty}</span>
+                        <button onclick="changeCartQty(${idx}, -1)" class="w-7 h-7 rounded-lg bg-espressoSurface hover:bg-rose-500 text-creamText text-xs font-bold transition-colors">-</button>
+                        <button onclick="removeFromCart(${idx})" aria-label="حذف" class="w-7 h-7 rounded-lg text-mutedLatte hover:text-rose-400 text-xs mr-1">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const discountAmount = Math.round(subtotal * (discountPercent / 100));
+            const total = subtotal - discountAmount;
+
+            document.getElementById('cartSubtotal').textContent = `${subtotal} ر.س`;
+            const discountRow = document.getElementById('discountRow');
+            if (discountPercent > 0) {
+                discountRow.classList.remove('hidden');
+                document.getElementById('cartDiscount').textContent = `-${discountAmount} ر.س`;
+            } else {
+                discountRow.classList.add('hidden');
+            }
+            document.getElementById('cartTotal').textContent = `${total} ر.س`;
+        }
+
+        function closeOrderSuccessModal() {
+            const modal = document.getElementById('orderSuccessModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // العداد التنازلي للعروض اليومية
+        function startDailyCountdown() {
+            let totalSeconds = (5 * 3600) + (42 * 60) + 18;
+            setInterval(() => {
+                if (totalSeconds <= 0) totalSeconds = 6 * 3600;
+                totalSeconds--;
+                const h = String(Math.floor(totalSeconds / 3600)).padStart(2, '0');
+                const m = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
+                const s = String(totalSeconds % 60).padStart(2, '0');
+                document.getElementById('timerHours').textContent = h;
+                document.getElementById('timerMinutes').textContent = m;
+                document.getElementById('timerSeconds').textContent = s;
+            }, 1000);
+        }
+
+        // تهيئة الأحداث عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', () => {
+            renderDrinks();
+            renderOffers();
+            renderDesserts();
+            updateCartUI();
+            startDailyCountdown();
+
+            // قائمة الجوال
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+
+            // البحث الفوري عن المشروبات
+            document.getElementById('drinkSearchInput').addEventListener('input', (e) => {
+                drinkSearchTerm = e.target.value.trim();
+                renderDrinks();
+            });
+
+            // تبويبات تصنيف المشروبات (الكل / ساخنة / باردة)
+            document.querySelectorAll('.drink-cat-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.drink-cat-btn').forEach(b => {
+                        b.classList.remove('bg-caramel', 'text-espressoBg');
+                        b.classList.add('text-mutedLatte');
+                    });
+                    btn.classList.remove('text-mutedLatte');
+                    btn.classList.add('bg-caramel', 'text-espressoBg');
+                    selectedDrinkCategory = btn.dataset.drinkCat;
+                    renderDrinks();
+                });
+            });
+
+            // نسخ كود الخصم ADCAFE20
+            document.getElementById('copyPromoBtn').addEventListener('click', () => {
+                const temp = document.createElement('textarea');
+                temp.value = 'ADCAFE20';
+                document.body.appendChild(temp);
+                temp.select();
+                document.execCommand('copy');
+                document.body.removeChild(temp);
+                document.getElementById('promoInput').value = 'ADCAFE20';
+                showToast('تم نسخ كود الخصم ADCAFE20 بنجاح!', 'fa-tag');
+            });
+
+            // تطبيق كود الخصم في السلة
+            document.getElementById('applyPromoBtn').addEventListener('click', () => {
+                const code = document.getElementById('promoInput').value.trim().toUpperCase();
+                if (code === 'ADCAFE20') {
+                    discountPercent = 20;
+                    updateCartUI();
+                    showToast('تم تفعيل خصم 20% على سلتك بنجاح!', 'fa-percent');
+                } else {
+                    showToast('كود الخصم غير صحيح، جرب ADCAFE20', 'fa-circle-exclamation');
+                }
+            });
+
+            // فتح وإغلاق سلة المشتريات
+            const cartDrawer = document.getElementById('cartDrawer');
+            document.getElementById('openCartBtn').addEventListener('click', () => cartDrawer.classList.remove('hidden'));
+            document.getElementById('closeCartBtn').addEventListener('click', () => cartDrawer.classList.add('hidden'));
+            document.getElementById('cartBackdrop').addEventListener('click', () => cartDrawer.classList.add('hidden'));
+
+            // إغلاق نافذة تفاصيل المشروب
+            document.getElementById('closeItemModalBtn').addEventListener('click', closeItemModal);
+            document.getElementById('itemModalBackdrop').addEventListener('click', closeItemModal);
+
+            // إتمام الطلب
+            document.getElementById('checkoutBtn').addEventListener('click', () => {
+                if (cart.length === 0) return;
+
+                const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+                const discountAmount = Math.round(subtotal * (discountPercent / 100));
+                const total = subtotal - discountAmount;
+                const orderNum = 'AD-' + Math.floor(1000 + Math.random() * 9000);
+
+                document.getElementById('orderReceiptRef').textContent = '#' + orderNum;
+                document.getElementById('orderReceiptSummary').innerHTML = `
+                    <div class="font-bold text-creamText mb-1">تفاصيل الطلب:</div>
+                    ${cart.map(i => `<div class="flex justify-between"><span>${i.qty}× ${i.name}</span><span class="text-caramel font-bold">${i.price * i.qty} ر.س</span></div>`).join('')}
+                    <div class="pt-2 mt-2 border-t border-espressoBorder flex justify-between font-bold text-creamText text-sm">
+                        <span>الإجمالي المدفوع:</span>
+                        <span class="text-caramel">${total} ر.س</span>
+                    </div>
+                `;
+
+                cart = [];
+                discountPercent = 0;
+                document.getElementById('promoInput').value = '';
+                updateCartUI();
+                cartDrawer.classList.add('hidden');
+
+                const successModal = document.getElementById('orderSuccessModal');
+                successModal.classList.remove('hidden');
+                successModal.classList.add('flex');
+            });
+        });
+    </script>
+</body>
+</html>
